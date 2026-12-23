@@ -68,7 +68,7 @@
     '.wish-giscus { background: rgba(0, 0, 0, .18); border-radius: 10px; padding: 10px; }',
     '.wish-float-layer { position: fixed; inset: 0; z-index: 9; pointer-events: none; overflow: hidden; }',
     '.wish-float {',
-    '  position: absolute; left: 50%; bottom: -80px; transform: translateX(-50%);',
+    '  position: absolute; left: 50%; top: -80px; transform: translateX(-50%);',
     '  max-width: min(420px, 82vw); padding: 9px 16px; border-radius: 999px;',
     '  background: rgba(14, 28, 52, .72); border: 1px solid rgba(255, 209, 102, .28);',
     '  color: #ffeec9; font-size: 12px; line-height: 1.5; text-align: center;',
@@ -76,10 +76,10 @@
     '  text-overflow: ellipsis; animation: wishFloat 11s linear forwards;',
     '}',
     '@keyframes wishFloat {',
-    '  0%   { bottom: -60px; opacity: 0; }',
+    '  0%   { top: -60px; opacity: 0; }',
     '  10%  { opacity: .85; }',
     '  85%  { opacity: .85; }',
-    '  100% { bottom: 108%; opacity: 0; }',
+    '  100% { top: 108%; opacity: 0; }',
     '}',
     '.wish-note-layer {',
     '  position: fixed; inset: 0; z-index: 60; display: none;',
@@ -347,7 +347,7 @@
 
   function startFloats() {
     if (floatTimer || !wishes.length) return;
-    floatTimer = setInterval(spawnFloat, 5000);
+    floatTimer = setInterval(spawnFloat, 12000);
     setTimeout(spawnFloat, 2000);
   }
 
